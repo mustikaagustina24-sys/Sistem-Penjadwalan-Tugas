@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+
+<html lang="id">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sistem Penjadwalan Tugas Mahasiswa</title>
+
+
+
+<style>
+
+
+
+*{
+
+    margin:0;
+
+    padding:0;
+
+    box-sizing:border-box;
+
+    font-family:Arial, sans-serif;
+
+}
+
+
+
+.logo{
+
+    width:120px;
+
+    height:120px;
+
+    display:block;
+
+    margin:0 auto 15px;
+
+    object-fit:contain;
+
+}
+
+
+
+#cover{
+
+    min-height:100vh;
+
+    background:linear-gradient(to bottom,#005bb5,#003b80);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:20px;
+
+}
+
+
+
+.cover-content{
+
+    width:90%;
+
+    max-width:900px;
+
+    text-align:center;
+
+    color:white;
+
+}
+
+
+
+.cover-content h1{
+
+    font-size:40px;
+
+    margin-top:15px;
+
+    margin-bottom:10px;
+
+}
+
+
+
+.cover-content h2{
+
+    margin:8px 0;
+
+}
+
+
+
+.cover-content h3{
+
+    margin:4px 0;
+
+}
+
+
+
+.cover-content hr{
+
+    width:80%;
+
+    margin:20px auto;
+
+}
+
+
+
+.info-box{
+
+    background:white;
+
+    color:black;
+
+    width:85%;
+
+    margin:25px auto;
+
+    padding:20px;
+
+    border-radius:10px;
+
+}
+
+
+
+.info-box table{
+
+    width:100%;
+
+}
+
+
+
+.info-box td{
+
+    border:none;
+
+    text-align:left;
+
+    padding:8px;
+
+}
+
+
+
+.btn-masuk{
+
+    background:#f4c542;
+
+    color:black;
+
+    padding:12px 25px;
+
+    border:none;
+
+    border-radius:5px;
+
+    cursor:pointer;
+
+    font-weight:bold;
+
+}
+
+
+
+#sistem{
+
+    display:none;
+
+    min-height:100vh;
+
+    background:#eaf2ff;
+
+    padding:20px;
+
+}
+
+
+
+.container{
+
+    max-width:1100px;
+
+    margin:auto;
+
+    background:white;
+
+    padding:20px;
+
+    border-radius:10px;
+
+    box-shadow:0 0 10px rgba(0,0,0,.2);
+
+    overflow-x:auto;
+
+}
+
+
+
+.container h1{
+
+    text-align:center;
+
+    color:#1e3c72;
+
+    margin-bottom:20px;
+
+}
+
+
+
+input{
+
+    padding:8px;
+
+    margin:5px;
+
+}
+
+
+
+button{
+
+    padding:8px 12px;
+
+    border:none;
+
+    border-radius:5px;
+
+    background:#1e3c72;
+
+    color:white;
+
+    cursor:pointer;
+
+}
+
+
+
+button:hover{
+
+    background:#2a5298;
+
+}
+
+
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    margin-top:20px;
+
+}
+
+
+
+th,td{
+
+    border:1px solid #ccc;
+
+    padding:10px;
+
+    text-align:center;
+
+}
+
+
+
+th{
+
+    background:#dce8ff;
+
+}
+
+
+
+</style>
+
+</head>
+
+
+
+<body>
+
+
+
+<div id="cover">
+
+
+
+<div class="cover-content">
+
+
+
+<img src="2.png" class="logo" alt="Logo UNPARI">
+
+
+
+<h2>UNIVERSITAS PGRI SILAMPARI</h2>
+
+<h3>FAKULTAS SAINS DAN TEKNOLOGI</h3>
+
+<h3>PROGRAM STUDI ILMU KOMPUTER</h3>
+
+
+
+<hr>
+
+
+
+<h1>PROJECT UJIAN AKHIR SEMESTER</h1>
+
+
+
+<h2>STRUKTUR DATA DAN ALGORITMA</h2>
+
+
+
+<h2>SISTEM PENJADWALAN TUGAS MAHASISWA</h2>
+
+
+
+<p>
+
+Implementasi Queue, Searching, Sorting,
+
+Edit Data, Hapus Data dan Prioritas Tugas
+
+</p>
+
+
+
+<div class="info-box">
+
+
+
+<table>
+
+
+
+<tr>
+
+<td>Nama Mahasiswa</td>
+
+<td>:</td>
+
+<td>Mustika Agustina</td>
+
+</tr>
+
+
+
+<tr>
+
+<td>NIM</td>
+
+<td>:</td>
+
+<td>104250025</td>
+
+</tr>
+
+
+
+<tr>
+
+<td>Kelas</td>
+
+<td>:</td>
+
+<td>2A</td>
+
+</tr>
+
+
+
+<tr>
+
+<td>Dosen Pengampu</td>
+
+<td>:</td>
+
+<td>Mardiansyah Putra, M.Kom</td>
+
+</tr>
+
+
+
+<tr>
+
+<td>Tahun Akademik</td>
+
+<td>:</td>
+
+<td>2025/2026</td>
+
+</tr>
+
+
+
+</table>
+
+
+
+</div>
+
+
+
+<button class="btn-masuk" onclick="masuk()">
+
+Masuk ke Sistem
+
+</button>
+
+
+
+</div>
+
+</div>
+
+
+
+<div id="sistem">
+
+
+
+<div class="container">
+
+
+
+<h1>Sistem Penjadwalan Tugas Mahasiswa</h1>
+
+
+
+<h3>Tambah Tugas</h3>
+
+
+
+<input type="number" id="id" placeholder="ID Tugas">
+
+<input type="text" id="nama" placeholder="Nama Tugas">
+
+<input type="text" id="matkul" placeholder="Mata Kuliah">
+
+<input type="text" id="deadline" placeholder="Deadline">
+
+<input type="number" id="prioritas" placeholder="Prioritas">
+
+<input type="text" id="status" placeholder="Status">
+
+
+
+<button onclick="tambahData()">Tambah Data</button>
+
+
+
+<br><br>
+
+
+
+<input type="text" id="cariNama" placeholder="Cari Nama Tugas">
+
+
+
+<button onclick="cariData()">Cari Data</button>
+
+
+
+<button onclick="urutkanData()">
+
+Urutkan Prioritas
+
+</button>
+
+
+
+<button onclick="tugasTertinggi()">
+
+Prioritas Tertinggi
+
+</button>
+
+
+
+<table>
+
+
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+
+<th>Nama Tugas</th>
+
+<th>Mata Kuliah</th>
+
+<th>Deadline</th>
+
+<th>Prioritas</th>
+
+<th>Status</th>
+
+<th>Aksi</th>
+
+</tr>
+
+</thead>
+
+
+
+<tbody id="tabelData">
+
+</tbody>
+
+
+
+</table>
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+<script>
+
+
+
+function masuk(){
+
+    document.getElementById("cover").style.display="none";
+
+    document.getElementById("sistem").style.display="block";
+
+}
+
+
+
+let daftarTugas = [];
+
+function tambahData(){
+
+
+
+    let tugas = {
+
+        id: parseInt(document.getElementById("id").value),
+
+        namaTugas: document.getElementById("nama").value,
+
+        mataKuliah: document.getElementById("matkul").value,
+
+        deadline: document.getElementById("deadline").value,
+
+        prioritas: parseInt(document.getElementById("prioritas").value),
+
+        status: document.getElementById("status").value
+
+    };
+
+
+
+    if(
+
+        !tugas.id ||
+
+        !tugas.namaTugas ||
+
+        !tugas.mataKuliah ||
+
+        !tugas.deadline ||
+
+        !tugas.prioritas ||
+
+        !tugas.status
+
+    ){
+
+        alert("Semua data harus diisi!");
+
+        return;
+
+    }
+
+
+
+    daftarTugas.push(tugas);
+
+
+
+    tampilData();
+
+
+
+    document.getElementById("id").value="";
+
+    document.getElementById("nama").value="";
+
+    document.getElementById("matkul").value="";
+
+    document.getElementById("deadline").value="";
+
+    document.getElementById("prioritas").value="";
+
+    document.getElementById("status").value="";
+
+
+
+    alert("Data berhasil ditambahkan!");
+
+}
+
+
+
+function tampilData(){
+
+
+
+    let tabel = document.getElementById("tabelData");
+
+    tabel.innerHTML = "";
+
+
+
+    daftarTugas.forEach((tugas,index)=>{
+
+
+
+        tabel.innerHTML += `
+
+        <tr>
+
+            <td>${tugas.id}</td>
+
+            <td>${tugas.namaTugas}</td>
+
+            <td>${tugas.mataKuliah}</td>
+
+            <td>${tugas.deadline}</td>
+
+            <td>${tugas.prioritas}</td>
+
+            <td>${tugas.status}</td>
+
+            <td>
+
+                <button onclick="editData(${index})">
+
+                Edit
+
+                </button>
+
+
+
+                <button onclick="hapusData(${index})">
+
+                Hapus
+
+                </button>
+
+            </td>
+
+        </tr>
+
+        `;
+
+    });
+
+}
+
+
+
+function cariData(){
+
+
+
+    let namaCari =
+
+    document.getElementById("cariNama").value;
+
+
+
+    let hasil = daftarTugas.find(
+
+        tugas =>
+
+        tugas.namaTugas.toLowerCase() ===
+
+        namaCari.toLowerCase()
+
+    );
+
+
+
+    if(hasil){
+
+
+
+        alert(
+
+        "DATA DITEMUKAN\n\n"+
+
+        "ID : " + hasil.id + "\n" +
+
+        "Nama : " + hasil.namaTugas + "\n" +
+
+        "Mata Kuliah : " + hasil.mataKuliah + "\n" +
+
+        "Deadline : " + hasil.deadline + "\n" +
+
+        "Prioritas : " + hasil.prioritas + "\n" +
+
+        "Status : " + hasil.status
+
+        );
+
+
+
+    }else{
+
+        alert("Data tidak ditemukan!");
+
+    }
+
+}
+
+function urutkanData(){
+
+
+
+    daftarTugas.sort(
+
+        (a,b) => b.prioritas - a.prioritas
+
+    );
+
+
+
+    tampilData();
+
+
+
+    alert("Data berhasil diurutkan berdasarkan prioritas tertinggi!");
+
+}
+
+
+
+function editData(index){
+
+
+
+    let tugas = daftarTugas[index];
+
+
+
+    let namaBaru =
+
+    prompt("Nama Tugas Baru", tugas.namaTugas);
+
+
+
+    let matkulBaru =
+
+    prompt("Mata Kuliah Baru", tugas.mataKuliah);
+
+
+
+    let deadlineBaru =
+
+    prompt("Deadline Baru", tugas.deadline);
+
+
+
+    let prioritasBaru =
+
+    prompt("Prioritas Baru", tugas.prioritas);
+
+
+
+    let statusBaru =
+
+    prompt("Status Baru", tugas.status);
+
+
+
+    if(namaBaru !== null)
+
+        tugas.namaTugas = namaBaru;
+
+
+
+    if(matkulBaru !== null)
+
+        tugas.mataKuliah = matkulBaru;
+
+
+
+    if(deadlineBaru !== null)
+
+        tugas.deadline = deadlineBaru;
+
+
+
+    if(prioritasBaru !== null)
+
+        tugas.prioritas = parseInt(prioritasBaru);
+
+
+
+    if(statusBaru !== null)
+
+        tugas.status = statusBaru;
+
+
+
+    tampilData();
+
+
+
+    alert("Data berhasil diubah!");
+
+}
+
+
+
+function hapusData(index){
+
+
+
+    if(confirm("Yakin ingin menghapus data?")){
+
+
+
+        daftarTugas.splice(index,1);
+
+
+
+        tampilData();
+
+
+
+        alert("Data berhasil dihapus!");
+
+    }
+
+}
+
+
+
+function tugasTertinggi(){
+
+
+
+    if(daftarTugas.length === 0){
+
+
+
+        alert("Data kosong!");
+
+        return;
+
+    }
+
+
+
+    let terbaik = daftarTugas.reduce(
+
+        (max,tugas)=>
+
+        tugas.prioritas > max.prioritas
+
+        ? tugas
+
+        : max
+
+    );
+
+
+
+    alert(
+
+    "=== TUGAS PRIORITAS TERTINGGI ===\n\n"+
+
+    "ID : " + terbaik.id + "\n" +
+
+    "Nama : " + terbaik.namaTugas + "\n" +
+
+    "Mata Kuliah : " + terbaik.mataKuliah + "\n" +
+
+    "Deadline : " + terbaik.deadline + "\n" +
+
+    "Prioritas : " + terbaik.prioritas + "\n" +
+
+    "Status : " + terbaik.status
+
+    );
+
+}
+
+
+
+</script>
+
+
+
+</body>
+
+</html>
